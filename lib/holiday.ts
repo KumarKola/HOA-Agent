@@ -56,14 +56,16 @@ export function season(): number {
 
 /**
  * Contest dates (Arizona time). Defaults: enter until Dec 10, vote Dec 11–22, winners Dec 23.
- * Liberty's can be changed with the HOLIDAY_* settings; other communities set theirs in lib/communities.
+ * Each community can set its own in lib/communities; Liberty's can also be overridden with the HOLIDAY_* settings.
  */
 export function schedule(community = 'liberty') {
   const y = season();
   const own = communityOrDefault(community).dates || {};
   const lib = community === 'liberty';
-  const pick = (env: string | undefined, mmdd: string | undefined, fallback: string) =>
-    lib ? day(env, `${y}-${fallback}`) : `${y}-${mmdd && /^\d{2}-\d{2}$/.test(mmdd) ? mmdd : fallback}`;
+  const pick = (env: string | undefined, mmdd: string | undefined, fallback: string) => {
+    const d = `${y}-${mmdd && /^\d{2}-\d{2}$/.test(mmdd) ? mmdd : fallback}`;
+    return lib ? day(env, d) : d;
+  };
   const entryCloses = pick(process.env.HOLIDAY_ENTRY_CLOSES, own.entryCloses, '12-10');
   const voteOpens = pick(process.env.HOLIDAY_VOTE_OPENS, own.voteOpens, '12-11');
   const voteCloses = pick(process.env.HOLIDAY_VOTE_CLOSES, own.voteCloses, '12-22');

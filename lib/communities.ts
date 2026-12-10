@@ -41,6 +41,8 @@ const liberty: Community = {
   },
   // Roeser Rd to Southern Ave and 27th Ave to 23rd Ave, with a small margin.
   bounds: { low: { latitude: 33.3917, longitude: -112.1168 }, high: { latitude: 33.4, longitude: -112.1073 } },
+  // Social committee: add homes until Dec 16, vote Dec 17–24, winners Dec 25.
+  dates: { entryCloses: '12-16', voteOpens: '12-17', voteCloses: '12-24', results: '12-25' },
 };
 
 const skyLots = makeLots(SKYLINE_LOTS, SKYLINE_IMAGE.width, SKYLINE_IMAGE.height);
