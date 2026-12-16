@@ -21,6 +21,8 @@ export type Community = {
   bounds: GeoBounds;
   /** Contest days (MM-DD, Arizona time) that differ from the defaults: enter until 12-10, vote 12-11 to 12-22, winners 12-23. */
   dates?: Partial<Record<'entryCloses' | 'voteOpens' | 'voteCloses' | 'results', string>>;
+  /** Keep winners off the public page after voting closes, until set back to false ("Winners will be announced soon"). */
+  holdResults?: boolean;
 };
 
 const liberty: Community = {
@@ -69,6 +71,8 @@ const skyline: Community = {
   bounds: SKYLINE_BOUNDS,
   // Their social committee: voting ends Dec 15, winners the next day.
   dates: { voteCloses: '12-15', results: '12-16' },
+  // Winners held back for now at the committee's request; the organizer page still shows the standings.
+  holdResults: true,
 };
 
 export const COMMUNITIES: Record<string, Community> = { [liberty.slug]: liberty, [skyline.slug]: skyline };

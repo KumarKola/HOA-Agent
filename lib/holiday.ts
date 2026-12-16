@@ -120,7 +120,7 @@ export function phase(community = 'liberty', at: Date = now()): Phase {
   if (t <= s.entryClosesAt.getTime()) return 'entry';
   if (t < s.voteOpensAt.getTime()) return 'between';
   if (t <= s.voteClosesAt.getTime()) return 'voting';
-  if (t < s.resultsAt.getTime()) return 'counting';
+  if (t < s.resultsAt.getTime() || communityOrDefault(community).holdResults) return 'counting';
   return 'results';
 }
 
@@ -131,7 +131,7 @@ export function scheduleLabels(community = 'liberty') {
     entryCloses: dayFmt.format(s.entryClosesAt),
     voteOpens: dayFmt.format(s.voteOpensAt),
     voteCloses: dayFmt.format(s.voteClosesAt),
-    results: dayFmt.format(s.resultsAt),
+    results: communityOrDefault(community).holdResults ? 'soon' : dayFmt.format(s.resultsAt),
   };
 }
 
